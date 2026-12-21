@@ -164,7 +164,7 @@ export default function App() {
         <nav className="site-nav container" aria-label="Main navigation">
           <a className="brand" href="#home" onClick={closeMenu} aria-label="Srikanth, home">
             <span className="brand-mark" aria-hidden="true">CS</span>
-            <span>Srikanth<span className="brand-dot">.</span></span>
+            <span>Srikanth</span>
           </a>
 
           <button
@@ -205,7 +205,7 @@ export default function App() {
               <h1 id="hero-title">
                 <span className="hero-greeting">Hi, I&apos;m</span>
                 <span className="hero-name">Chavidisetty</span>
-                <span className="hero-name hero-name-accent">Srikanth.</span>
+                <span className="hero-name hero-name-accent">Srikanth</span>
               </h1>
               <p className="hero-role">
                 <span className="sr-only">Full Stack Developer, AI Engineer, and Python Developer</span>
@@ -390,7 +390,7 @@ export default function App() {
       <footer className="site-footer">
         <div className="container footer-inner" data-reveal>
           <a className="footer-brand" href="#home">CS<span>.</span></a>
-          <p>© 2026 Chavidisetty Srikanth. Built with React.</p>
+          <p>© 2026 Chavidisetty Srikanth.</p>
           <a className="back-to-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
         </div>
       </footer>

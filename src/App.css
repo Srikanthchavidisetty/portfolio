@@ -32,7 +32,7 @@ button { color: inherit; }
 .site-nav { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 600; letter-spacing: -.045em; }
 .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid #c7ddd1; border-radius: 50%; color: var(--accent-strong); background: #edf5ef; font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: -.04em; transition: transform .2s ease, border-color .2s ease, background .2s ease; }
-.brand-dot, .footer-brand span { color: var(--accent); }
+.footer-brand span { color: var(--accent); }
 .site-menu { display: flex; align-items: center; gap: 28px; }
 .nav-list { display: flex; align-items: center; gap: clamp(13px, 1.75vw, 25px); margin: 0; padding: 0; list-style: none; }
 .nav-link { position: relative; display: inline-flex; align-items: center; min-height: 42px; color: #5d6c6e; font-size: 12px; font-weight: 550; transition: color .2s ease; }
