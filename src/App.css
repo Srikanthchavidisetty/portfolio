@@ -294,8 +294,19 @@ button { color: inherit; }
   .footer-inner { min-height: 65px; flex-wrap: wrap; justify-content: space-between; row-gap: 0; padding-block: 12px; }
   .footer-inner p { order: 3; width: 100%; font-size: 9px; }
 }
+html.has-scroll-reveal [data-reveal] {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity .64s cubic-bezier(.2, .7, .2, 1), translate .64s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+html.has-scroll-reveal [data-reveal].is-revealed { opacity: 1; translate: 0 0; }
+@media (max-width: 760px) {
+  html.has-scroll-reveal [data-reveal] { translate: 0 14px; transition-duration: .56s; }
+}
 @media (prefers-reduced-motion: reduce) {
   .typewriter-cursor { animation: none !important; opacity: 1; }
+  html.has-scroll-reveal [data-reveal] { opacity: 1; translate: 0 0; transition: none; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media (min-width: 1500px) { .hero-section { min-height: min(800px, 100vh); min-height: min(800px, 100svh); } }

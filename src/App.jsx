@@ -117,9 +117,32 @@ function useTypewriter(words) {
 
   return visibleText;
 }
+function useScrollReveal() {
+  useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches || !("IntersectionObserver" in window)) return;
+
+    const elements = [...document.querySelectorAll("[data-reveal]")];
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-revealed", entry.isIntersecting);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+
+    elements.forEach((element) => observer.observe(element));
+    document.documentElement.classList.add("has-scroll-reveal");
+
+    return () => {
+      observer.disconnect();
+      document.documentElement.classList.remove("has-scroll-reveal");
+    };
+  }, []);
+}
 function SectionHeading({ id, label, title, description, className = "" }) {
   return (
-    <div className={"section-heading " + className}>
+    <div className={"section-heading " + className} data-reveal>
       <p className="eyebrow">{label}</p>
       <h2 className="section-title" id={id}>{title}</h2>
       {description && <p className="section-description">{description}</p>}
@@ -131,6 +154,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   const animatedRole = useTypewriter(roles);
+  useScrollReveal();
 
   return (
     <>
@@ -173,7 +197,7 @@ export default function App() {
         <section className="hero-section" id="home" aria-labelledby="hero-title">
           <div className="hero-grid" aria-hidden="true" />
           <div className="container hero-layout">
-            <div className="hero-copy">
+            <div className="hero-copy" data-reveal>
               <p className="eyebrow hero-eyebrow">
                 <span className="status-dot" aria-hidden="true" />
                 COMPUTER ENGINEERING · AI
@@ -203,7 +227,7 @@ export default function App() {
               </div>
             </div>
 
-            <aside className="hero-visual" aria-label="Developer profile snapshot">
+            <aside className="hero-visual" aria-label="Developer profile snapshot" data-reveal style={{ "--reveal-delay": "110ms" }}>
               <div className="visual-orbit orbit-one" aria-hidden="true" />
               <div className="visual-orbit orbit-two" aria-hidden="true" />
               <div className="profile-card">
@@ -228,7 +252,7 @@ export default function App() {
               <span className="visual-caption" aria-hidden="true">DESIGN · CODE · ITERATE</span>
             </aside>
           </div>
-          <a className="scroll-cue" href="#about"><span aria-hidden="true">↓</span> Explore portfolio</a>
+          <a className="scroll-cue" href="#about" data-reveal><span aria-hidden="true">↓</span> Explore portfolio</a>
         </section>
 
         <section className="content-section about-section" id="about" aria-labelledby="about-title">
@@ -241,7 +265,7 @@ export default function App() {
                 className="about-heading"
               />
               <div className="about-cards">
-                <article className="info-card education-card" id="education">
+                <article className="info-card education-card" id="education" data-reveal style={{ "--reveal-delay": "70ms" }}>
                   <div className="card-topline">
                     <span className="card-kicker">EDUCATION</span>
                     <span className="card-year">2022 — 2026</span>
@@ -251,7 +275,7 @@ export default function App() {
                   <p>Computer Engineering with Artificial Intelligence specialization, focused on programming, data structures, databases, AI and machine learning.</p>
                   <div className="card-footer-note">Programming <span>·</span> Web development <span>·</span> Machine learning</div>
                 </article>
-                <article className="info-card goal-card">
+                <article className="info-card goal-card" data-reveal style={{ "--reveal-delay": "140ms" }}>
                   <div className="card-topline">
                     <span className="card-kicker">CAREER GOAL</span>
                     <span className="goal-symbol" aria-hidden="true">↗</span>
@@ -278,7 +302,7 @@ export default function App() {
             </div>
             <div className="skill-groups">
               {skillGroups.map((group, index) => (
-                <article className="skill-group" key={group.title}>
+                <article className="skill-group" key={group.title} data-reveal style={{ "--reveal-delay": `${index * 65}ms` }}>
                   <div className="skill-group-head">
                     <span className="skill-index">0{index + 1}</span>
                     <h3>{group.title}</h3>
@@ -303,8 +327,8 @@ export default function App() {
               <span className="section-counter" aria-label="3 projects">03 <span>projects</span></span>
             </div>
             <div className="projects-grid">
-              {projects.map((project) => (
-                <article className={"project-card accent-" + project.accent} key={project.title}>
+              {projects.map((project, index) => (
+                <article className={"project-card accent-" + project.accent} key={project.title} data-reveal style={{ "--reveal-delay": `${index * 70}ms` }}>
                   <div className="project-topline">
                     <span className="project-number">{project.number}</span>
                     <span className="project-category">{project.category}</span>
@@ -333,8 +357,8 @@ export default function App() {
               />
             </div>
             <div className="experience-grid">
-              {experience.map((item) => (
-                <article className="experience-card" key={item.number}>
+              {experience.map((item, index) => (
+                <article className="experience-card" key={item.number} data-reveal style={{ "--reveal-delay": `${index * 70}ms` }}>
                   <span className="experience-number">{item.number}</span>
                   <h3>{item.title}</h3>
                   <p>{item.description}</p>
@@ -349,7 +373,7 @@ export default function App() {
 
         <section className="contact-section" id="contact" aria-labelledby="contact-title">
           <div className="container">
-            <div className="contact-panel">
+            <div className="contact-panel" data-reveal>
               <div className="contact-copy">
                 <p className="eyebrow">GET IN TOUCH</p>
                 <h2 id="contact-title">Have a good idea?<br /><span>Let&apos;s make it real.</span></h2>
@@ -366,7 +390,7 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-inner">
+        <div className="container footer-inner" data-reveal>
           <a className="footer-brand" href="#home">CS<span>.</span></a>
           <p>© 2026 Chavidisetty Srikanth. Built with React.</p>
           <a className="back-to-top" href="#home">Back to top <span aria-hidden="true">↑</span></a>
