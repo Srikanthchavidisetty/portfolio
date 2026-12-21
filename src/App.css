@@ -72,9 +72,8 @@ button { color: inherit; }
 
 .hero-visual { position: relative; display: grid; min-height: 390px; place-items: center; }
 .profile-card { position: relative; z-index: 1; width: min(100%, 380px); min-width: 0; padding: 23px 25px 0; overflow: hidden; border: 1px solid rgba(80, 119, 103, .16); border-radius: 17px; background: linear-gradient(145deg, #fff, #f4f8f5); box-shadow: 0 24px 70px rgba(28, 48, 44, .1); transition: transform .22s ease, box-shadow .22s ease; transform: rotate(1deg); }
-.profile-card-top, .profile-card-bottom { display: flex; align-items: center; justify-content: space-between; }
-.profile-label, .profile-index, .profile-focus-label { color: #82908b; font-size: 9px; font-weight: 720; letter-spacing: .13em; }
-.profile-index { color: #8b9692; }
+.profile-card-bottom { display: flex; align-items: center; justify-content: space-between; }
+.profile-focus-label { color: #82908b; font-size: 9px; font-weight: 720; letter-spacing: .13em; }
 .profile-portrait-frame { position: relative; display: grid; width: 112px; height: 112px; place-items: center; margin: 31px auto 14px; overflow: hidden; border: 1px solid #c5dfd0; border-radius: 50%; background: #eff7f1; box-shadow: 0 0 0 12px rgba(77, 150, 120, .045); }
 .profile-portrait { position: absolute; top: -8px; left: 50%; display: block; width: auto; height: 205px; max-width: none; object-fit: cover; transform: translateX(-50%); }
 .profile-name { margin: 0; color: var(--ink); text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 22px; font-weight: 600; letter-spacing: -.04em; }
@@ -310,3 +309,110 @@ html.has-scroll-reveal [data-reveal].is-revealed { opacity: 1; translate: 0 0; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media (min-width: 1500px) { .hero-section { min-height: min(800px, 100vh); min-height: min(800px, 100svh); } }
+
+/* Editorial portrait treatment for the hero */
+.hero-section {
+  min-height: min(820px, 100vh);
+  min-height: min(820px, 100svh);
+}
+.hero-section .hero-layout { gap: clamp(42px, 6vw, 88px); }
+.hero-section .hero-copy { max-width: 660px; }
+.hero-section .hero-eyebrow {
+  margin-bottom: 23px;
+  color: #667675;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 520;
+  letter-spacing: .04em;
+  text-transform: none;
+}
+.hero-section .status-dot { background: var(--accent); box-shadow: 0 0 0 4px rgba(77, 150, 120, .12); }
+.hero-section .hero-copy h1 {
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(54px, 7.3vw, 94px);
+  font-weight: 760;
+  letter-spacing: -.075em;
+  line-height: .98;
+}
+.hero-section .hero-greeting { margin: 0 0 17px 2px; color: #627174; font-size: .27em; font-weight: 550; letter-spacing: 0; }
+.hero-section .hero-name-accent { color: var(--accent-strong); }
+.hero-section .hero-role { margin-top: 20px; color: var(--ink); font-size: clamp(17px, 1.75vw, 21px); font-weight: 580; }
+.hero-section .typewriter-cursor { background: var(--accent-strong); }
+.hero-section .hero-description { max-width: 590px; color: var(--muted); font-size: clamp(14px, 1.35vw, 17px); line-height: 1.75; }
+.hero-section .hero-visual { min-height: 0; }
+.hero-section .profile-card {
+  width: min(100%, 420px);
+  padding: 0;
+  border-color: rgba(80, 119, 103, .16);
+  border-radius: 19px;
+  background: linear-gradient(145deg, #fff, #f4f8f5);
+  box-shadow: 0 24px 70px rgba(28, 48, 44, .12);
+  transform: none;
+}
+.hero-section .profile-card:hover { transform: translateY(-3px); box-shadow: 0 28px 72px rgba(28, 48, 44, .16); }
+.hero-section .profile-portrait-frame {
+  width: 100%;
+  height: clamp(360px, 37vw, 465px);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: #e8eaed;
+  box-shadow: none;
+}
+.hero-section .profile-portrait {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  transform: none;
+}
+.hero-section .profile-name {
+  margin: 17px 23px 0;
+  color: var(--ink);
+  text-align: left;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 670;
+  letter-spacing: -.035em;
+}
+.hero-section .profile-specialty { margin: 3px 23px 15px; color: #72807f; text-align: left; }
+.hero-section .profile-divider { margin-inline: 23px; background: #e1e8e4; }
+.hero-section .profile-focus-label { margin: 14px 23px 8px; color: #82908b; }
+.hero-section .focus-tags { padding: 0 23px; }
+.hero-section .focus-tags span { border-color: #dce7e1; color: #48645a; background: #f3f8f4; }
+.hero-section .profile-card-bottom { min-height: 43px; margin: 15px 0 0; padding: 0 23px; border-color: #e4eae6; color: #73817d; background: #f5f8f5; }
+.hero-section .profile-arrow { color: var(--accent-strong); }
+.hero-section .visual-caption { display: none; }
+@media (max-width: 1040px) {
+  .hero-section .hero-layout { gap: clamp(30px, 4vw, 48px); }
+  .hero-section .hero-copy h1 { font-size: clamp(50px, 6.6vw, 72px); }
+  .hero-section .profile-portrait-frame { height: clamp(300px, 39vw, 390px); }
+}
+@media (max-width: 760px) {
+  .hero-section { min-height: auto; padding: calc(var(--nav-height) + 44px) 0 46px; }
+  .hero-section .hero-layout { gap: 25px; }
+  .hero-section .hero-copy { max-width: 600px; }
+  .hero-section .hero-eyebrow { margin-bottom: 18px; font-size: 11px; }
+  .hero-section .hero-copy h1 { font-size: clamp(48px, 11.6vw, 68px); }
+  .hero-section .hero-visual { min-height: 0; margin-top: 0; }
+  .hero-section .profile-card { width: min(100%, 400px); margin-inline: auto; }
+  .hero-section .profile-portrait-frame { height: clamp(285px, 82vw, 380px); }
+}
+@media (max-width: 540px) {
+  .hero-section { padding-top: calc(var(--nav-height) + 35px); padding-bottom: 40px; }
+  .hero-section .hero-copy h1 { font-size: clamp(45px, 12vw, 60px); }
+  .hero-section .hero-greeting { margin-bottom: 11px; }
+  .hero-section .hero-role { margin-top: 16px; font-size: 17px; }
+  .hero-section .hero-description { font-size: 13px; }
+  .hero-section .hero-actions { gap: 9px; margin-top: 21px; }
+  .hero-section .button { min-height: 42px; gap: 10px; padding-inline: 13px; font-size: 11px; }
+  .hero-section .hero-meta { margin-top: 22px; }
+  .hero-section .profile-portrait-frame { height: clamp(265px, 81vw, 325px); }
+  .hero-section .profile-name { margin-top: 14px; }
+  .hero-section .profile-specialty { margin-bottom: 13px; }
+  .hero-section .profile-focus-label { margin-top: 12px; }
+  .hero-section .profile-card-bottom { min-height: 40px; margin-top: 13px; }
+}

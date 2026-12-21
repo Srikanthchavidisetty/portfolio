@@ -218,6 +218,7 @@ export default function App() {
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">View my work <span aria-hidden="true">↗</span></a>
+                <a className="button button-secondary" href="/Srikanth_resume.pdf" download="Srikanth_resume.pdf">Download Resume <span aria-hidden="true">↓</span></a>
                 <a className="button button-secondary" href="#contact">Get in touch</a>
               </div>
               <div className="hero-meta" aria-label="Portfolio highlights">
@@ -231,10 +232,7 @@ export default function App() {
               <div className="visual-orbit orbit-one" aria-hidden="true" />
               <div className="visual-orbit orbit-two" aria-hidden="true" />
               <div className="profile-card">
-                <div className="profile-card-top">
-                  <span className="profile-label">DEVELOPER PROFILE</span>
-                  <span className="profile-index">01 / 04</span>
-                </div>
+
                 <div className="profile-portrait-frame"><img className="profile-portrait" src={profilePortrait} alt="Portrait of Srikanth" /></div>
                 <p className="profile-name">Srikanth</p>
                 <p className="profile-specialty">Full stack · Machine learning · AI</p>
